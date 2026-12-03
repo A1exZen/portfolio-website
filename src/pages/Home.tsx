@@ -33,10 +33,8 @@ export default function Home() {
 				</div>
 			</div>
 
-			{/* Everything after the hero rides up over it. The negative margin pulls
-			    it into the hero's pinned zone, plus HERO_SEAM (7rem) more so the
-			    zigzag seam already peeks above the fold on first paint. */}
-			<div className="relative z-10 mt-[calc(-65vh-7rem)]">
+			{/* The next section starts below the first screen. */}
+			<div className="relative z-10 mt-[-65vh]">
 				<div className="pointer-events-none relative z-10 -mb-px">
 					<ZigZag direction="up" fill="#ffffff" />
 				</div>

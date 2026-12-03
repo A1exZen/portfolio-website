@@ -1,32 +1,15 @@
 import { lazy, Suspense } from "react";
 
-// three.js is large, so it loads after first paint; the sky gradient
-// below is already on screen while it arrives.
+// Keep the decorative WebGL renderer off the first-paint path.
 const HeroSky = lazy(() => import("./HeroSky"));
 
-/**
- * Hero backdrop: a dusk-navy sky (deep but not black, a little lighter toward
- * the bottom) with a layered parallax starfield on top.
- * Used by the home hero and the case-study cover. The canvas takes pointer
- * input, so text layered above it must be pointer-events-none (links excepted).
- */
-export default function HeroBackdrop() {
+/** Decorative dust sky shared by the homepage and case covers. */
+export default function HeroBackdrop({ logo = false }: { logo?: boolean }) {
 	return (
-		<div
-			className="absolute inset-0 overflow-hidden"
-			style={{
-				background:
-					[
-					// Faint colour clouds (CSS, so the falloff is perfectly smooth).
-					"radial-gradient(ellipse 38% 45% at 18% 28%, rgba(120,90,255,0.16), transparent 70%)",
-					"radial-gradient(ellipse 42% 50% at 82% 68%, rgba(40,130,255,0.15), transparent 70%)",
-					"radial-gradient(ellipse 100% 80% at 50% 105%, #34457f 0%, #222d5c 40%, #151c3d 100%)",
-				].join(", "),
-			}}
-		>
-			<Suspense fallback={null}>
-				<HeroSky />
-			</Suspense>
+		<div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden"
+			style={{ background: "radial-gradient(ellipse at 75% 42%, #101c36 0%, #080e1c 45%, #04050a 100%)" }}>
+			<Suspense fallback={null}><HeroSky logo={logo} /></Suspense>
+			<div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 65% 42%, transparent 25%, rgba(4,5,10,0.5) 100%)" }} />
 		</div>
 	);
 }

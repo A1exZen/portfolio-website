@@ -149,3 +149,15 @@ body {
     display: none;
   }
 }
+
+/* The mobile mark occupies the upper quarter; copy stays above HERO_SEAM. */
+@media (max-width: 767px) {
+  .hero-particle-copy { padding-top: clamp(9rem, 31svh, 18rem); }
+}
+@media (max-height: 600px) and (max-width: 767px) {
+  .hero-particle-copy { padding-top: 5rem; }
+  .hero-particle-copy h1 { font-size: 2rem; }
+  .hero-particle-copy p { margin-top: 0.75rem; font-size: 0.875rem; }
+  .hero-particle-copy p + div { margin-top: 1rem; }
+}
+
